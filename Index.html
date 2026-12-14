@@ -1,108 +1,88 @@
-Сделаем! ♟️
-
-Я подготовил концепцию твоего сайта **ROGALIK CHESS** в чёрном шахматном стиле.
-
-Основная идея:
-
-- Чёрный фон, графитовые блоки и золотистые акценты.
-- Вместо короля или титульной эмблемы — шахматный конь.
-- Красивая главная страница с именем **Дмитро Бурлачук**.
-- Меню из трёх полосок в правом верхнем углу.
-- Три раздела: «Главная», «Профиль», «Контакты».
-- Адаптация под телефоны и компьютеры.
-- Все ссылки на твои аккаунты кликабельные.
-
-Текст исправлен и оформлен в едином стиле.
-
-Вот готовый сайт в одном HTML-файле.&#x20;
-
-```
 
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#090a0d">
 <title>ROGALIK CHESS | Дмитро Бурлачук</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #090909;
-  --panel: #121212;
-  --panel2: #191919;
-  --gold: #c9a45c;
+  --bg: #090a0d;
+  --panel: #15171c;
+  --gold: #c9a96e;
   --white: #f5f3ed;
-  --muted: #929292;
-  --line: #292929;
+  --muted: #a0a0a5;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--bg);
   color: var(--white);
-  font-family: Inter, sans-serif;
+  font-family: Arial, sans-serif;
   overflow-x: hidden;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .10;
-  z-index: -1;
-  background-image:
-    linear-gradient(#333 1px, transparent 1px),
-    linear-gradient(90deg, #333 1px, transparent 1px);
-  background-size: 55px 55px;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
+/* HEADER */
+
 header {
-  height: 85px;
+  height: 75px;
   padding: 0 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--line);
-  background: rgba(9,9,9,.92);
+  background: #0c0d10;
+  border-bottom: 1px solid #292929;
   position: sticky;
   top: 0;
-  z-index: 20;
-  backdrop-filter: blur(15px);
+  z-index: 100;
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  font-size: 19px;
   font-weight: 900;
   letter-spacing: 3px;
-  font-size: 18px;
 }
 
-.logo svg { width: 35px; height: 35px; }
+.logo span {
+  color: var(--gold);
+}
 
-.logo span { color: var(--gold); }
+.logo-knight {
+  color: var(--gold);
+  font-size: 27px;
+  margin-right: 10px;
+}
+
+/* MENU */
 
 .menu-button {
-  width: 48px;
-  height: 48px;
-  background: var(--panel2);
-  border: 1px solid #333;
-  border-radius: 12px;
-  cursor: pointer;
+  width: 46px;
+  height: 46px;
+  background: #191b20;
+  border: 1px solid #383838;
+  border-radius: 10px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 6px;
+  cursor: pointer;
 }
 
 .menu-button span {
@@ -115,128 +95,119 @@ header {
 .menu-button.active span:first-child {
   transform: translateY(8px) rotate(45deg);
 }
-.menu-button.active span:nth-child(2) { opacity: 0; }
+
+.menu-button.active span:nth-child(2) {
+  opacity: 0;
+}
+
 .menu-button.active span:last-child {
   transform: translateY(-8px) rotate(-45deg);
 }
 
 .menu {
   position: fixed;
-  top: 85px;
+  top: 75px;
   right: 0;
-  width: 310px;
-  height: calc(100vh - 85px);
-  padding: 35px;
-  background: #101010;
-  border-left: 1px solid var(--line);
-  z-index: 19;
-  transform: translateX(105%);
-  transition: transform .35s ease;
+  width: 290px;
+  height: calc(100vh - 75px);
+  padding: 30px;
+  background: #111318;
+  border-left: 1px solid #333;
+  transform: translateX(100%);
+  transition: .3s;
+  z-index: 99;
 }
 
-.menu.open { transform: translateX(0); }
+.menu.open {
+  transform: translateX(0);
+}
 
-.menu-label {
+.menu p {
   color: var(--gold);
-  font-size: 11px;
   letter-spacing: 3px;
-  margin-bottom: 30px;
+  font-size: 11px;
+  margin-bottom: 25px;
 }
 
 .menu a {
   display: block;
-  padding: 20px 0;
-  color: white;
-  text-decoration: none;
-  font-size: 19px;
-  font-weight: 600;
-  border-bottom: 1px solid var(--line);
-  transition: .25s;
+  padding: 19px 0;
+  border-bottom: 1px solid #292929;
+  font-size: 18px;
+  font-weight: bold;
+  transition: .2s;
 }
 
-.menu a:hover { color: var(--gold); padding-left: 10px; }
-
-main { min-height: 80vh; }
-
-section {
-  padding: 105px 8%;
-  scroll-margin-top: 85px;
+.menu a:hover {
+  color: var(--gold);
+  padding-left: 8px;
 }
+
+/* HERO */
 
 .hero {
   min-height: 680px;
+  padding: 110px 8%;
   display: flex;
   align-items: center;
   position: relative;
   overflow: hidden;
 }
 
-.hero::after {
-  content: "♞";
-  position: absolute;
-  right: 7%;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: Georgia, serif;
-  font-size: clamp(250px, 38vw, 520px);
-  color: rgba(201,164,92,.07);
-  pointer-events: none;
-}
-
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 760px;
+  max-width: 700px;
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   color: var(--gold);
-  font-size: 12px;
   letter-spacing: 4px;
-  font-weight: 700;
-  margin-bottom: 30px;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 30px;
-  height: 1px;
-  background: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 25px;
 }
 
 h1 {
-  font-size: clamp(45px, 8vw, 91px);
-  line-height: 1.04;
-  letter-spacing: -5px;
-  font-weight: 900;
+  font-size: clamp(45px, 8vw, 90px);
+  line-height: 1.05;
+  letter-spacing: -4px;
 }
 
-h1 span { color: var(--gold); }
+h1 span {
+  color: var(--gold);
+}
 
 .hero-description {
-  max-width: 510px;
+  max-width: 530px;
   color: var(--muted);
   font-size: 17px;
   line-height: 1.9;
-  margin-top: 28px;
+  margin-top: 25px;
+}
+
+.hero-knight {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(220px, 35vw, 450px);
+  color: rgba(201,169,110,.12);
+  font-family: Georgia, serif;
+  pointer-events: none;
 }
 
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 38px;
+  gap: 15px;
+  margin-top: 35px;
 }
 
 .btn {
-  padding: 16px 25px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-  border-radius: 7px;
+  padding: 15px 23px;
+  border-radius: 8px;
+  font-weight: bold;
   transition: .3s;
 }
 
@@ -246,67 +217,73 @@ h1 span { color: var(--gold); }
 }
 
 .btn-primary:hover {
-  background: #e2c17e;
+  background: #e4c58c;
   transform: translateY(-3px);
 }
 
 .btn-outline {
-  border: 1px solid #444;
-  color: white;
+  border: 1px solid #555;
 }
 
 .btn-outline:hover {
-  border-color: var(--gold);
   color: var(--gold);
+  border-color: var(--gold);
 }
+
+/* STATISTICS */
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: #101010;
+  background: #121419;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
 }
 
 .stat {
-  padding: 35px 20px;
+  padding: 35px 10px;
   text-align: center;
-  border-right: 1px solid var(--line);
+  border-right: 1px solid #292929;
 }
-
-.stat:last-child { border: none; }
 
 .stat strong {
   display: block;
   font-size: 32px;
   color: var(--gold);
-  margin-bottom: 8px;
 }
 
 .stat small {
   color: var(--muted);
+  font-size: 11px;
   letter-spacing: 2px;
-  font-size: 10px;
 }
 
-.section-heading {
-  margin-bottom: 55px;
+/* SECTIONS */
+
+section.content {
+  padding: 100px 8%;
+  scroll-margin-top: 75px;
 }
 
-.section-heading .eyebrow { margin-bottom: 18px; }
+.section-title {
+  margin-bottom: 45px;
+}
 
-h2 {
+.section-title h2 {
   font-size: clamp(35px, 5vw, 55px);
-  letter-spacing: -2px;
+  margin: 12px 0;
 }
 
-h2 span { color: var(--gold); }
+.section-title h2 span {
+  color: var(--gold);
+}
 
-.section-heading p {
+.section-title p {
   color: var(--muted);
-  margin-top: 15px;
   line-height: 1.8;
 }
+
+/* PROFILE */
 
 .profile-grid {
   display: grid;
@@ -315,94 +292,77 @@ h2 span { color: var(--gold); }
 }
 
 .card {
-  padding: 32px;
-  background: linear-gradient(145deg, #171717, #101010);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  padding: 30px;
+  background: linear-gradient(145deg, #191c22, #101216);
+  border: 1px solid #303030;
+  border-radius: 14px;
   transition: .3s;
 }
 
 .card:hover {
-  border-color: #8d713e;
-  transform: translateY(-5px);
-}
-
-.card-icon {
-  font-size: 28px;
-  margin-bottom: 24px;
-  color: var(--gold);
+  border-color: var(--gold);
+  transform: translateY(-4px);
 }
 
 .card h3 {
-  font-size: 19px;
-  margin-bottom: 13px;
+  font-size: 20px;
+  margin-bottom: 17px;
 }
 
 .card p {
   color: var(--muted);
-  font-size: 14px;
   line-height: 1.9;
+  font-size: 14px;
 }
 
-.rating-card {
-  grid-column: span 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 23px;
 }
 
-.rating-number {
-  color: var(--gold);
-  font-size: 70px;
-  font-weight: 900;
-  letter-spacing: -4px;
+.fact {
+  background: #0c0e12;
+  padding: 15px;
+  border-radius: 9px;
 }
 
-.rating-caption {
+.fact small {
   color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 2px;
+  display: block;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.fact strong {
+  color: var(--gold);
 }
 
 .style-card {
   grid-column: span 2;
-  position: relative;
-  overflow: hidden;
 }
 
-.style-card::after {
-  content: "♟";
-  position: absolute;
-  right: 30px;
-  bottom: -50px;
-  font-size: 170px;
-  color: rgba(201,164,92,.07);
-}
-
-.style-card p { max-width: 650px; }
+/* CONTACTS */
 
 .contacts {
-  background: #0e0e0e;
+  background: #0e1014;
 }
 
 .contact-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 15px;
+  gap: 16px;
 }
 
 .contact {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 24px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  text-decoration: none;
-  color: white;
+  gap: 17px;
+  padding: 22px;
+  background: #191c22;
+  border: 1px solid #303030;
+  border-radius: 12px;
   transition: .3s;
   min-width: 0;
 }
@@ -413,9 +373,448 @@ h2 span { color: var(--gold); }
 }
 
 .contact-icon {
-  width: 48px;
-  height: 48px;
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  background: #242016
-```
+  background: #30291c;
+  color: var(--gold);
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.contact small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.contact strong {
+  overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid #292929;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 650px;
+    padding: 100px 7%;
+  }
+
+  .hero-knight {
+    right: -25px;
+    top: 70%;
+    font-size: 260px;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .style-card {
+    grid-column: span 1;
+  }
+
+  .contact-list {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stat strong {
+    font-size: 23px;
+  }
+
+  section.content {
+    padding: 75px 7%;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#home" class="logo">
+    <span class="logo-knight">♞</span>
+    ROGALIK <span>CHESS</span>
+  </a>
+
+  <button class="menu-button" id="menuButton"
+    aria-label="Открыть меню"
+    aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<nav class="menu" id="menu">
+  <p>НАВИГАЦИЯ</p>
+  <a href="#home">01 / Главная</a>
+  <a href="#profile">02 / Профиль</a>
+  <a href="#contacts">03 / Контакты</a>
+</nav>
+
+<main>
+
+<!-- ГЛАВНАЯ -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content reveal">
+
+    <div class="eyebrow">
+      CHESS PLAYER · CONTENT CREATOR
+    </div>
+
+    <h1>
+      Дмитро
+      <span>Бурлачук</span>
+    </h1>
+
+    <p class="hero-description">
+      Шахматы, стратегия и контент.
+      Позиционная игра, контроль центра
+      и постоянное развитие.
+      Делюсь своим шахматным миром в TikTok.
+    </p>
+
+    <div class="buttons">
+      <a href="#profile" class="btn btn-primary">
+        Мой профиль ↗
+      </a>
+
+      <a href="#contacts" class="btn btn-outline">
+        Контакты
+      </a>
+    </div>
+
+  </div>
+
+  <div class="hero-knight">♞</div>
+
+</section>
+
+<!-- СТАТИСТИКА -->
+
+<div class="stats">
+
+  <div class="stat">
+    <strong>2000</strong>
+    <small>CHESS.COM ELO</small>
+  </div>
+
+  <div class="stat">
+    <strong>UKR</strong>
+    <small>НАЦИОНАЛЬНОСТЬ</small>
+  </div>
+
+  <div class="stat">
+    <strong>DE</strong>
+    <small>СТРАНА</small>
+  </div>
+
+</div>
+
+<!-- ПРОФИЛЬ -->
+
+<section class="content" id="profile">
+
+  <div class="section-title reveal">
+
+    <div class="eyebrow">ABOUT THE PLAYER</div>
+
+    <h2>Мой <span>профиль</span></h2>
+
+    <p>
+      Знакомство со мной, моим шахматным путём
+      и стилем игры.
+    </p>
+
+  </div>
+
+  <div class="profile-grid">
+
+    <div class="card reveal">
+
+      <h3>♟ Обо мне</h3>
+
+      <p>
+        Меня зовут Дмитро Бурлачук.
+        Я играю в шахматы и создаю контент для TikTok.
+        Я украинец, живу в Германии и постоянно
+        работаю над улучшением своей игры.
+      </p>
+
+      <div class="facts">
+
+        <div class="fact">
+          <small>Национальность</small>
+          <strong>Украинец</strong>
+        </div>
+
+        <div class="fact">
+          <small>Страна</small>
+          <strong>Германия</strong>
+        </div>
+
+        <div class="fact">
+          <small>Платформа</small>
+          <strong>Chess.com</strong>
+        </div>
+
+        <div class="fact">
+          <small>Рейтинг</small>
+          <strong>2000 Elo</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="card reveal">
+
+      <h3>♞ Шахматный аккаунт</h3>
+
+      <p>
+        Мой основной игровой профиль находится
+        на Chess.com. Предпочитаю вдумчивую игру,
+        где важны стратегия, точность и понимание позиции.
+      </p>
+
+      <div class="facts">
+
+        <div class="fact">
+          <small>Chess.com</small>
+          <strong>Rogalik03</strong>
+        </div>
+
+        <div class="fact">
+          <small>Рейтинг</small>
+          <strong>2000 Elo</strong>
+        </div>
+
+      </div>
+
+      <div class="buttons">
+        <a
+          class="btn btn-primary"
+          href="https://www.chess.com/member/Rogalik03"
+          target="_blank"
+          rel="noopener noreferrer">
+          Мой Chess.com ↗
+        </a>
+      </div>
+
+    </div>
+
+    <div class="card style-card reveal">
+
+      <h3>Мой стиль игры — позиционный</h3>
+
+      <p>
+        Медленное улучшение позиции,
+        контроль центра и стратегическое планирование.
+        Стараюсь создавать прочную позицию,
+        находить сильные поля для фигур
+        и постепенно усиливать давление.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- КОНТАКТЫ -->
+
+<section class="content contacts" id="contacts">
+
+  <div class="section-title reveal">
+
+    <div class="eyebrow">FIND ME ONLINE</div>
+
+    <h2>Мои <span>контакты</span></h2>
+
+    <p>
+      Официальные аккаунты и способы связи со мной.
+    </p>
+
+  </div>
+
+  <div class="contact-list">
+
+    <a
+      class="contact reveal"
+      href="https://www.chess.com/member/Rogalik03"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      <div class="contact-icon">♞</div>
+
+      <div>
+        <small>Chess.com</small>
+        <strong>Rogalik03</strong>
+      </div>
+
+    </a>
+
+    <a
+      class="contact reveal"
+      href="https://t.me/rogalikchess"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      <div class="contact-icon">TG</div>
+
+      <div>
+        <small>Telegram</small>
+        <strong>@rogalikchess</strong>
+      </div>
+
+    </a>
+
+    <a
+      class="contact reveal"
+      href="https://www.tiktok.com/@rogalikchess"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      <div class="contact-icon">♪</div>
+
+      <div>
+        <small>TikTok</small>
+        <strong>@rogalikchess</strong>
+      </div>
+
+    </a>
+
+    <a
+      class="contact reveal"
+      href="mailto:dmytroburlachuk@gmail.com">
+
+      <div class="contact-icon">@</div>
+
+      <div>
+        <small>E-Mail</small>
+        <strong>dmytroburlachuk@gmail.com</strong>
+      </div>
+
+    </a>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  © <span>ROGALIK CHESS</span> · Дмитро Бурлачук
+</footer>
+
+<script>
+
+// ОТКРЫТИЕ И ЗАКРЫТИЕ МЕНЮ
+
+const menuButton = document.getElementById("menuButton");
+const menu = document.getElementById("menu");
+
+function closeMenu() {
+  menu.classList.remove("open");
+  menuButton.classList.remove("active");
+  menuButton.setAttribute("aria-expanded", "false");
+}
+
+menuButton.addEventListener("click", () => {
+
+  const isOpen = menu.classList.toggle("open");
+
+  menuButton.classList.toggle("active", isOpen);
+
+  menuButton.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
+
+});
+
+menu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeMenu();
+  }
+});
+
+// АНИМАЦИЯ ПРИ ПРОКРУТКЕ
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add("visible");
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
